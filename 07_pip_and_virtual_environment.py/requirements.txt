@@ -1,0 +1,120 @@
+What is pip?
+pip is a package installer for Python.
+
+It helps install, update and uninstall third-party packages.
+
+Package                               	Use
+requests                           	API requests
+pandas                            	Data processing
+numpy                             	Numerical operations
+flask                              	Web development
+django                             	Web development
+fastapi	                            API development
+pytest                             	Testing
+python-dotenv	                      Environment variables
+
+Important pip commands
+Run these in the VS Code terminal, not inside a .py file.
+Check Python version
+python --version
+
+Check pip version
+python -m pip --version
+
+Install package
+python -m pip install requests
+
+python -m pip install requests
+
+
+Install multiple packages
+python -m pip install requests pandas
+
+Check installed packages
+python -m pip list
+
+python -m pip list
+
+
+Package information
+python -m pip show requests
+
+Upgrade package
+python -m pip install --upgrade requests
+
+Uninstall package
+python -m pip uninstall requests
+
+Check dependency conflicts
+python -m pip check
+
+Step 1: Create virtual environment
+python -m venv .venv
+
+
+Step 2: Activate virtual environment
+Windows PowerShell:
+.venv\Scripts\Activate.ps1
+
+
+Windows CMD:
+.venv\Scripts\activate.bat
+
+
+Linux / Mac:
+source .venv/bin/activate
+
+
+After activation, you generally see:
+(.venv) PS C:\PythonProject>
+
+
+Step 3: Install dependencies
+python -m pip install requests
+
+
+Step 4: Save dependencies
+python -m pip freeze > requirements.txt
+
+
+Example requirements.txt:
+certifi==2026.1.4
+charset-normalizer==3.4.4
+idna==3.11
+requests==2.32.5
+urllib3==2.6.3
+
+
+These are illustrative versions; your installed versions may differ.
+Step 5: Install dependencies on another computer
+python -m pip install -r requirements.txt
+
+
+Step 6: Deactivate environment
+deactivate
+
+Practical example using requests
+After installing requests, create a separate file:
+api_example.py
+
+
+import requests
+
+url = "https://jsonplaceholder.typicode.com/users/1"
+
+try:
+    response = requests.get(url, timeout=10)
+
+    response.raise_for_status()
+
+    user = response.json()
+
+    print("Name:", user["name"])
+    print("Email:", user["email"])
+    print("City:", user["address"]["city"])
+
+except requests.RequestException as error:
+    print("Request failed:", error)
+
+
+This requires an internet connection when executed.
