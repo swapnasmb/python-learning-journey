@@ -55,6 +55,7 @@ python -m venv .venv
 Step 2: Activate virtual environment
 Windows PowerShell:
 .venv\Scripts\Activate.ps1
+(if got error: Set-ExecutionPolicy -Scope Process -ExecutionPolicy)
 
 
 Windows CMD:
